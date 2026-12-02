@@ -141,7 +141,7 @@ export default async function OverviewPage() {
       <div className="mt-8 grid gap-px border border-fg/10 bg-fg/10 sm:grid-cols-3">
         {[
           { href: "/admin/projects", icon: ImageIcon, title: "Projects & images", body: "Add work, upload images, capture screenshots, check links." },
-          { href: "/admin/profile", icon: UserRound, title: "Profile & hero", body: "Headline, bio, roles, contact details, socials and stats." },
+          { href: "/admin/profile", icon: UserRound, title: "Profile & hero", body: "Hero photos, headline, bio, roles, contact details, socials and stats." },
           { href: "/admin/settings", icon: CircleCheck, title: "Backups & history", body: `Export, restore and roll back. Auth ${authConfig().configured ? "configured" : "NOT configured"}.` },
         ].map(({ href, icon: Icon, title, body }) => (
           <Link key={href} href={href} className="group bg-surface p-5 transition-colors hover:bg-canvas">

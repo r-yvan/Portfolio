@@ -271,11 +271,14 @@ export async function saveProfile(input: { profile: unknown; socials: unknown; s
       "socials",
     );
     const stats = parse(z.array(StatSchema).max(4), input.stats, "stats");
+    let removed: string[] = [];
     await mutateContent((draft) => {
+      removed = draft.profile.heroImages.filter((src) => !profile.heroImages.includes(src));
       draft.profile = profile;
       draft.socials = socials;
       draft.stats = stats;
     });
+    await Promise.all(removed.map(removeImage));
   }, "Profile saved");
 }
 

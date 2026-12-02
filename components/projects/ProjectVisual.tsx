@@ -11,7 +11,7 @@ const OPTIMIZABLE_HOSTS = [
   /^opengraph\.githubassets\.com$/,
 ];
 
-function canOptimize(src: string) {
+export function canOptimize(src: string) {
   if (src.startsWith("/")) return true;
   try {
     const host = new URL(src).hostname;

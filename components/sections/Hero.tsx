@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useScrollTo } from "@/components/providers/SmoothScroll";
 import { Counter } from "@/components/ui/Counter";
@@ -10,10 +9,8 @@ import { Crosshairs } from "@/components/ui/Crosshairs";
 import { Magnetic } from "@/components/ui/Magnetic";
 import { RichHeading } from "@/components/ui/RichHeading";
 import { Scramble } from "@/components/ui/Scramble";
-import { useSceneActive, useScenePalette } from "@/components/three/shared";
+import { HeroPhotos } from "@/components/visual/HeroPhotos";
 import type { Profile, Stat } from "@/lib/content/schema";
-
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -37,37 +34,42 @@ const STAT_COLS: Record<number, string> = {
 export function Hero({ profile, stats }: { profile: Profile; stats: Stat[] }) {
   const scrollTo = useScrollTo();
   const sectionRef = useRef<HTMLElement>(null);
-  const active = useSceneActive(sectionRef);
-  const palette = useScenePalette();
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const drift = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
 
   return (
     <section
       ref={sectionRef}
       id="home"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden px-6 pb-12 pt-28 md:px-12 md:pt-32"
+      // lift the greys a step so they hold up over the photo
+      style={{ "--subtle": "158 158 158", "--muted": "190 190 190" } as CSSProperties}
+      // The portrait is a night-toned photo, so the hero keeps the dark palette in both themes.
+      className="dark relative flex min-h-[100svh] flex-col overflow-hidden bg-canvas px-6 pb-12 pt-28 text-fg md:px-12 md:pt-32"
     >
-      {/* 3D: grey cube wave field (on solid black — no grid behind it) */}
+      {/* Portrait: full-bleed across the hero */}
       <motion.div
-        aria-hidden
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 2, delay: 0.2 }}
+        initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.05 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.8, delay: 0.1, ease: EASE }}
         className="absolute inset-0 z-0"
       >
-        <HeroScene palette={palette} active={active} />
+        <motion.div style={reduceMotion ? undefined : { y: drift }} className="absolute inset-0">
+          <HeroPhotos
+            images={profile.heroImages}
+            interval={profile.heroInterval}
+            alt={`Portrait of ${profile.displayName}`}
+          />
+        </motion.div>
       </motion.div>
-      {/* legibility: soft radial scrim behind the copy + bottom fade */}
+      {/* legibility: slight black tint, heavier towards the copy */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 z-[1]"
         style={{
           background:
-            "radial-gradient(ellipse 55% 42% at 50% 54%, rgb(var(--canvas) / 0.82), rgb(var(--canvas) / 0.35) 60%, transparent 85%)",
+            "linear-gradient(to bottom, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.5) 7%, rgb(0 0 0 / 0.1) 20%, rgb(0 0 0 / 0.15) 36%, rgb(0 0 0 / 0.65) 58%, #000 100%)",
         }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-canvas"
       />
 
       {/* Centered copy — weighted toward the lower part of the viewport */}
@@ -94,7 +96,7 @@ export function Hero({ profile, stats }: { profile: Profile; stats: Stat[] }) {
           immediate
           delay={0.45}
           stagger={0.06}
-          className="h-display max-w-[15ch] text-balance"
+          className="h-display max-w-[15ch] md:max-w-none md:text-[clamp(3rem,5.6vw,5.4rem)] text-balance"
         />
 
         <motion.div

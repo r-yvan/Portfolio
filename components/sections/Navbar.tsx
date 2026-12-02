@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useScrollTo } from "@/components/providers/SmoothScroll";
@@ -59,8 +59,11 @@ export function Navbar({ items, initials }: { items: NavItem[]; initials: string
       >
         <nav
           aria-label="Primary"
+          style={!scrolled && !open ? ({ "--subtle": "200 200 200" } as CSSProperties) : undefined}
           className={cn(
-            "mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-4 border pl-2 pr-2 transition-all duration-500",
+            // over the always-dark hero the bar is transparent, so it borrows its palette
+            !scrolled && !open && "dark",
+            "mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-4 border text-fg pl-2 pr-2 transition-all duration-500",
             scrolled
               ? "border-fg/10 bg-canvas/75 backdrop-blur-xl"
               : "border-transparent bg-transparent",

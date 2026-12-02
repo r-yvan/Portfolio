@@ -8,6 +8,7 @@ import type { Profile, Social, Stat } from "@/lib/content/schema";
 import { cn } from "@/lib/utils";
 import { Field, FormSection, NumberInput, TextArea, TextInput, Toggle } from "./fields";
 import { ListEditor } from "./ListEditor";
+import { HeroImagesField } from "./HeroImagesField";
 import { Notice, PageHeader, SaveBar } from "./SaveBar";
 import { useAction, useDirty } from "./useAction";
 
@@ -137,6 +138,29 @@ export function ProfileEditor({ initial, writable }: { initial: State; writable:
               errorAt={(i) => err(`roles.${i}`)}
             />
           </Field>
+        </FormSection>
+
+        <FormSection title="Hero photos" description="Fill the hero background. With two or more, they fade from one to the next in this order.">
+          <HeroImagesField
+            images={p.heroImages}
+            onChange={(update) =>
+              setState((s) => ({ ...s, profile: { ...s.profile, heroImages: update(s.profile.heroImages) } }))
+            }
+            disabled={!writable || save.pending}
+            error={
+              err("heroImages") ??
+              Object.entries(e).find(([k]) => k.startsWith("profile.heroImages."))?.[1]
+            }
+          />
+          {p.heroImages.length > 1 ? (
+            <NumberInput
+              label="Seconds per photo"
+              value={p.heroInterval}
+              onChange={(v) => setProfile("heroInterval", Math.round(v))}
+              error={err("heroInterval")}
+              hint="Between 3 and 120."
+            />
+          ) : null}
         </FormSection>
 
         <FormSection title="Identity">

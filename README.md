@@ -3,7 +3,8 @@
 Personal portfolio with a private admin portal. Next.js 14 (App Router), Three.js via React Three Fiber, Framer Motion, Tailwind, Satoshi.
 
 - **Design:** red / black / grey, sharp edges, framed grids with `+` registration marks, dark **and** light themes.
-- **3D:** grey cube-wave hero, dotted globe (About), floating faceted shards (footer). Scenes pause when off-screen and respect `prefers-reduced-motion`.
+- **Hero:** full-bleed photos added in Admin → Profile → Hero photos (crossfading; falls back to `public/assets/me.jpg`) under a black tint; always dark, in both themes.
+- **3D:** dotted globe (About), floating faceted shards (footer). Scenes pause when off-screen and respect `prefers-reduced-motion`.
 - **Admin (`/admin`):** projects (images, screenshot capture, GitHub import, link checker), profile/hero, approach, skills, journey, testimonials, an encrypted contact inbox, backups and version history.
 
 ## Run locally

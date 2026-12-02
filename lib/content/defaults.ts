@@ -43,6 +43,8 @@ export const defaultContent: Content = {
     availability: "Available for work",
     githubUser: "r-yvan",
     resumeUrl: "",
+    heroImages: [],
+    heroInterval: 8,
   },
 
   socials: [

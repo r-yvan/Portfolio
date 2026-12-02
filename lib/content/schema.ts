@@ -87,6 +87,8 @@ export const ProjectSchema = z.object({
   visible: z.boolean().default(true),
 });
 
+export const MAX_HERO_IMAGES = 10;
+
 export const ProfileSchema = z.object({
   firstName: required(40, "First name"),
   lastName: required(40, "Last name"),
@@ -117,6 +119,13 @@ export const ProfileSchema = z.object({
     .regex(/^[a-zA-Z0-9-]*$/, "Letters, numbers and dashes only")
     .default(""),
   resumeUrl: optionalHttpUrl,
+  /** Hero background photos, shown in order. Empty = the built-in portrait. */
+  heroImages: z
+    .array(imageSrc.refine((v) => v !== "", "Add an image"))
+    .max(MAX_HERO_IMAGES, `Up to ${MAX_HERO_IMAGES} photos`)
+    .default([]),
+  /** Seconds each hero photo stays on screen. */
+  heroInterval: z.number().int().min(3, "At least 3 seconds").max(120, "At most 120 seconds").default(8),
 });
 
 export const SocialSchema = z.object({
