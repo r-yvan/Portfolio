@@ -31,7 +31,6 @@
   --accent: 217 30 30;
   --accent-deep: 168 18 18;
   --accent-fg: 255 255 255;
-  --rail: 1.5rem;
   color-scheme: light;
 }
 
@@ -46,12 +45,6 @@
   --accent-deep: 196 28 28;
   --accent-fg: 10 10 10;
   color-scheme: dark;
-}
-
-@media (min-width: 768px) {
-  :root {
-    --rail: 3rem;
-  }
 }
 
 /* ============================================================

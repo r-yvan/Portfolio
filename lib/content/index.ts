@@ -63,8 +63,10 @@ const readCached = unstable_cache(readFresh, ["cms-content-v1"], { tags: [CONTEN
 /** Content for rendering (deduped per request, cached across requests). */
 export const getContent = cache(async (): Promise<Content> => {
   try {
-    // Local files are cheap to read and must reflect edits immediately.
-    return storageKind() === "local" ? await readFresh() : await readCached();
+    // Local and bundled files are cheap to read and must reflect edits/deploys immediately.
+    if (storageKind() !== "blob") return await readFresh();
+    // The cache outlives deployments, so an entry may predate newer schema fields.
+    return normalizeContent(await readCached());
   } catch (error) {
     console.error("[content] read failed — rendering defaults.", error);
     return defaultContent;

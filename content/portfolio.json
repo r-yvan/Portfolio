@@ -32,7 +32,14 @@
     "available": true,
     "availability": "Available for work",
     "githubUser": "r-yvan",
-    "resumeUrl": ""
+    "resumeUrl": "",
+    "heroImages": [
+      "/uploads/me-1.png",
+      "/uploads/me-2.jpg",
+      "/uploads/me-3.jpg",
+      "/uploads/me-4.jpg"
+    ],
+    "heroInterval": 8
   },
   "socials": [
     {
@@ -225,11 +232,7 @@
       "title": "PicDeck",
       "summary": "A modern image gallery built with React — browse the latest images by category in a clean, card-based layout.",
       "category": "Web",
-      "tags": [
-        "React",
-        "Vite",
-        "JavaScript"
-      ],
+      "tags": ["React", "Vite", "JavaScript"],
       "year": "2024",
       "role": "Design & development",
       "image": "/uploads/picdeck.webp",
@@ -244,11 +247,7 @@
       "title": "DripDrop",
       "summary": "Full-stack e-commerce platform for buyers and sellers, built with Spring Boot, Spring 6 and a React storefront.",
       "category": "Web",
-      "tags": [
-        "Spring Boot",
-        "Java",
-        "React"
-      ],
+      "tags": ["Spring Boot", "Java", "React"],
       "year": "2024",
       "role": "Full-stack development",
       "image": "",
@@ -263,10 +262,7 @@
       "title": "TaskPlannet",
       "summary": "A focused task manager built with React to plan your day and keep productivity up from morning to night.",
       "category": "Web",
-      "tags": [
-        "React",
-        "JavaScript"
-      ],
+      "tags": ["React", "JavaScript"],
       "year": "2024",
       "role": "Design & development",
       "image": "",
@@ -281,10 +277,7 @@
       "title": "Cartly",
       "summary": "E-commerce app for buying and selling products online, built with Next.js and TypeScript.",
       "category": "Web",
-      "tags": [
-        "Next.js",
-        "TypeScript"
-      ],
+      "tags": ["Next.js", "TypeScript"],
       "year": "2025",
       "role": "Full-stack development",
       "image": "",
@@ -299,11 +292,7 @@
       "title": "Healify",
       "summary": "Modern web app for booking medical appointments, with a Spring Boot API and a React Router frontend.",
       "category": "Web",
-      "tags": [
-        "Spring Boot",
-        "React Router",
-        "TypeScript"
-      ],
+      "tags": ["Spring Boot", "React Router", "TypeScript"],
       "year": "2025",
       "role": "Full-stack development",
       "image": "",
@@ -318,11 +307,7 @@
       "title": "Orbion",
       "summary": "School management system that connects discipline staff, teachers and students in one place, built on the Spring framework.",
       "category": "Web",
-      "tags": [
-        "Spring",
-        "Next.js",
-        "TypeScript"
-      ],
+      "tags": ["Spring", "Next.js", "TypeScript"],
       "year": "2025",
       "role": "Full-stack development",
       "image": "",
@@ -337,11 +322,7 @@
       "title": "MochaGo",
       "summary": "Coffee-shop ordering app built with React Native, so people can order coffee remotely wherever they are.",
       "category": "Mobile",
-      "tags": [
-        "React Native",
-        "Expo Router",
-        "TypeScript"
-      ],
+      "tags": ["React Native", "Expo Router", "TypeScript"],
       "year": "2025",
       "role": "Mobile development",
       "image": "",
@@ -356,11 +337,7 @@
       "title": "DoBuddy",
       "summary": "A simple React Native to-do app designed to boost productivity and motivation.",
       "category": "Mobile",
-      "tags": [
-        "React Native",
-        "Expo",
-        "TypeScript"
-      ],
+      "tags": ["React Native", "Expo", "TypeScript"],
       "year": "2024",
       "role": "Mobile development",
       "image": "",
@@ -375,11 +352,7 @@
       "title": "Chatten",
       "summary": "A simple chat app built with Node.js and Bun to make conversations between people effortless.",
       "category": "Web",
-      "tags": [
-        "Node.js",
-        "Bun",
-        "TypeScript"
-      ],
+      "tags": ["Node.js", "Bun", "TypeScript"],
       "year": "2024",
       "role": "Backend development",
       "image": "",
@@ -394,12 +367,7 @@
       "title": "FaceLocking",
       "summary": "Real-time face recognition and tracking with OpenCV, MediaPipe landmarks and ArcFace embeddings — with face locking, blink and smile detection.",
       "category": "AI & Vision",
-      "tags": [
-        "Python",
-        "OpenCV",
-        "MediaPipe",
-        "ONNX"
-      ],
+      "tags": ["Python", "OpenCV", "MediaPipe", "ONNX"],
       "year": "2026",
       "role": "Computer vision",
       "image": "",
@@ -414,12 +382,7 @@
       "title": "ServoFaceLock",
       "summary": "Distributed vision-control system: face tracking publishes MQTT commands that steer a servo motor, mirrored live on a WebSocket dashboard.",
       "category": "AI & Vision",
-      "tags": [
-        "Python",
-        "MQTT",
-        "WebSocket",
-        "OpenCV"
-      ],
+      "tags": ["Python", "MQTT", "WebSocket", "OpenCV"],
       "year": "2026",
       "role": "Vision & IoT",
       "image": "",
@@ -434,11 +397,7 @@
       "title": "SmartPlateDetector",
       "summary": "Number-plate extraction pipeline — detection, perspective alignment, Tesseract OCR, Rwandan-format validation and multi-frame filtering.",
       "category": "AI & Vision",
-      "tags": [
-        "Python",
-        "OpenCV",
-        "Tesseract"
-      ],
+      "tags": ["Python", "OpenCV", "Tesseract"],
       "year": "2026",
       "role": "Computer vision",
       "image": "",
@@ -453,11 +412,7 @@
       "title": "Portfolio",
       "summary": "This site — a Next.js and Three.js portfolio with a custom motion system, light and dark themes, and a private admin CMS.",
       "category": "Web",
-      "tags": [
-        "Next.js",
-        "Three.js",
-        "TypeScript"
-      ],
+      "tags": ["Next.js", "Three.js", "TypeScript"],
       "year": "2026",
       "role": "Design & development",
       "image": "/uploads/portfolio.webp",
@@ -475,11 +430,7 @@
       "title": "The first line of code",
       "subtitle": "Self-taught — Kigali",
       "description": "Wrote my first HTML, CSS and JavaScript out of pure curiosity. The moment a static page came alive in the browser, I was hooked.",
-      "tags": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
+      "tags": ["HTML", "CSS", "JavaScript"],
       "current": false
     },
     {
@@ -488,11 +439,7 @@
       "title": "Falling for the frontend",
       "subtitle": "Self-directed study",
       "description": "Went deep on React and modern frontend architecture — components, state, and the craft of turning designs into fast, responsive interfaces.",
-      "tags": [
-        "React",
-        "Tailwind",
-        "Git"
-      ],
+      "tags": ["React", "Tailwind", "Git"],
       "current": false
     },
     {
@@ -501,11 +448,7 @@
       "title": "Going full-stack",
       "subtitle": "Freelance & personal projects",
       "description": "Added Node.js, Express and databases to the toolkit, shipping end-to-end apps for real clients and learning to own a product from idea to deploy.",
-      "tags": [
-        "Node.js",
-        "MongoDB",
-        "REST"
-      ],
+      "tags": ["Node.js", "MongoDB", "REST"],
       "current": false
     },
     {
@@ -514,11 +457,7 @@
       "title": "Design meets engineering",
       "subtitle": "UI/UX & motion focus",
       "description": "Obsessed over interface design, design systems and motion — bridging the gap between what looks beautiful and what performs flawlessly.",
-      "tags": [
-        "Figma",
-        "Design Systems",
-        "Framer Motion"
-      ],
+      "tags": ["Figma", "Design Systems", "Framer Motion"],
       "current": false
     },
     {
@@ -527,11 +466,7 @@
       "title": "Production at scale",
       "subtitle": "Full-stack engineer",
       "description": "Built and maintained production applications, refining performance, accessibility and DX while exploring 3D and WebGL on the side.",
-      "tags": [
-        "Next.js",
-        "TypeScript",
-        "Three.js"
-      ],
+      "tags": ["Next.js", "TypeScript", "Three.js"],
       "current": false
     },
     {
@@ -540,11 +475,7 @@
       "title": "Crafting award-worthy web",
       "subtitle": "Kigali, Rwanda — open to work",
       "description": "Building cinematic, engineering-grade web experiences — and always chasing the next thing to learn.",
-      "tags": [
-        "WebGL",
-        "Motion",
-        "Product"
-      ],
+      "tags": ["WebGL", "Motion", "Product"],
       "current": true
     }
   ],
